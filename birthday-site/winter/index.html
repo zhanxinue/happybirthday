@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>写给未来的你</title>
+<link rel="stylesheet" href="winter.css">
+<link rel="stylesheet" href="../assets/winter-scene.css">
+<main>
+  <div class="painting" aria-hidden="true"><i class="light"></i></div>
+  <div class="petal-field" aria-hidden="true"></div>
+  <section class="story">
+    <div class="flight" aria-hidden="true"><div class="hover">
+      <svg viewBox="0 0 200 125">
+        <defs><linearGradient id="ivory" x2=".3" y2="1"><stop stop-color="#fffef4"/><stop offset=".63" stop-color="#efe8da"/><stop offset="1" stop-color="#afa9ba"/></linearGradient></defs>
+        <g fill="url(#ivory)" stroke="#ab9daa" stroke-width="1.15" stroke-linejoin="round">
+          <g class="wing far"><path d="M98 76 Q68 62 51 13 Q50 6 56 12 L72 33 63 8 Q62 1 67 7 L85 32 81 6 Q81 0 87 7 Q118 49 108 72Z"/></g>
+          <path d="M74 76 27 85 Q19 89 30 93 L55 92 32 102 Q24 108 37 108 L62 102 45 114 Q41 119 52 116 L91 95Z"/>
+          <path d="M65 83 Q86 63 113 68 Q130 72 142 55 Q150 41 161 46 Q177 51 168 63 Q163 70 151 73 Q132 103 104 100 Q81 100 65 83Z"/>
+          <g class="wing near"><path d="M91 82 Q113 53 137 13 Q143 4 141 16 L138 33 153 12 Q162 2 157 17 L150 38 166 23 Q175 16 169 29 L155 52 170 43 Q179 39 171 50 Q136 94 104 89Z"/><path class="tips" d="M103 80Q125 66 146 32 M115 83Q138 73 157 48 M125 84Q145 76 160 62" fill="none" stroke="#c5bbc2"/></g>
+          <path d="m168 55 12 6-13 1" fill="#b8a485"/><circle cx="162" cy="54" r="1.8" fill="#493c38"/>
+        </g>
+      </svg>
+    </div></div>
+    <div class="paper">
+      <form id="question" inert><label for="answer"></label>
+        <textarea id="answer" rows="3" required></textarea>
+        <button type="submit">写下答案</button>
+      </form>
+      <button id="reply" hidden aria-label="关闭提示"><span></span><b aria-hidden="true">×</b></button>
+      <button id="next" hidden>Continue</button>
+      <button id="gift" hidden aria-label="打开生日礼物"><img src="../assets/gift.png" alt="" draggable="false"></button>
+      <p id="message" hidden tabindex="-1"></p>
+      <p id="storageWarning" hidden role="status">当前浏览器无法保存答案，本次仍可继续。</p>
+    </div>
+  </section>
+</main>
+<script src="../assets/site-sound.js"></script><script src="config.js"></script><script src="winter.js"></script>
+<link rel="stylesheet" href="../assets/petals.css"><script src="../assets/petals.js"></script></html>

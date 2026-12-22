@@ -1,0 +1,62 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; color:#443d39; font-family:"Songti SC","Noto Serif CJK SC",serif; background:#7d806b }
+main { position:relative; isolation:isolate; min-height:100svh; display:grid; align-items:center; overflow:clip; background:radial-gradient(ellipse at 72% 54%,#f4ead7,#c7ccae 50%,#829374) }
+.painting { position:absolute; inset:0 auto 0 0; width:55%; background:url(../assets/arbor.jpg) center center / cover; mask-image:linear-gradient(90deg,#000 76%,transparent); z-index:-2 }
+.light { position:absolute; inset:0; background:radial-gradient(ellipse at 78% 85%,#ffcb7073,transparent 29%); opacity:.45; transition:opacity .6s }
+main:focus-within .light { opacity:1 }
+.story { position:relative; width:min(400px,40vw); margin:55px 0 60px 56%; text-align:center }
+.flight { width:145px; margin:0 auto 12px; animation:arrive 3s cubic-bezier(.42,0,.22,1) both }
+.hover { animation:hover 3.8s ease-in-out infinite alternate }
+svg { display:block; margin:auto }
+.wing,.tips { transform-box:fill-box; transform-origin:20% 90%; animation:beat 1.04s ease-in-out infinite alternate-reverse; animation-duration:.52s }
+.far { animation-delay:-.16s }.tips { animation-delay:.12s; animation-name:feathers }
+.paper { padding:clamp(22px,4vw,42px); border:1px solid #fff9; border-radius:5px 9px 4px 6px; background:linear-gradient(130deg,#fffaedea,#f4e6cbda); box-shadow:0 16px 60px #18212f30; animation:rise .9s 2s both }
+label { display:block; font-size:clamp(19px,2vw,25px); margin-bottom:20px }
+textarea { width:100%; font:17px/1.65 inherit; font-family:inherit; font-size:17px; line-height:1.65; padding:10px; background:#fffaf188; color:inherit; border:1px solid #9e9080; border-radius:3px; resize:vertical }
+button { cursor:pointer; min-height:44px; border:0; font:inherit; color:inherit; background:transparent }
+form button,#next { margin-top:12px; padding:8px 24px; border:1px solid #9f8d76; border-radius:3px }
+#reply { position:relative; width:100%; padding:24px 12px; border-radius:6px; background:#fff1d8bb; font-size:20px; animation:bloom .55s ease-out both }
+#reply b { position:absolute; right:4px; top:-4px; font:20px sans-serif; color:#87796c }
+#message { white-space: pre-line; font-size:22px; line-height:1.8 }
+#storageWarning { font-size:14px }
+.petal-field { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:-1 }
+.petal-field i { position:absolute; top:-12px; border-radius:50%; background:#fff9; animation:fall linear infinite }.petal-field i.spark { background:#ffe9ac; box-shadow:0 0 9px #fff1b3 }
+.ending .flight { animation:guide 1.6s ease-in-out both }
+@keyframes arrive { 0%{opacity:.08;transform:translate(-130px,-100px) scale(.48) rotate(-12deg)} 55%{transform:translate(-48px,-12px) scale(.84) rotate(6deg)} 100%{opacity:1;transform:none} }
+@keyframes beat { to { transform:rotate(-9deg) scaleY(.54) } }
+@keyframes feathers { to { transform:rotate(5deg) } }
+@keyframes hover { to { transform:translate(5px,-6px) rotate(2deg) } }
+@keyframes rise { from { opacity:0;transform:translateY(14px) } }
+@keyframes bloom { from { opacity:0;transform:scale(.96) } }
+@keyframes fall { to { transform:translate(34px,110vh) } }
+@keyframes guide { 45%{transform:translate(44px,-14px) rotate(8deg)} to{transform:translate(0,19px) rotate(9deg)} }
+@media(max-width:700px){ main{display:block;padding:0 16px max(20px,env(safe-area-inset-bottom));background:linear-gradient(#d9dcc5,#aaae93)}.painting{width:100%;height:clamp(290px,54svh,530px);background-size:auto 100%;background-repeat:no-repeat;mask-image:linear-gradient(#000 80%,transparent)}.story{width:min(100%,380px);margin:0 auto;padding-top:clamp(250px,47svh,455px)}.flight{width:94px;margin-bottom:-3px}.paper{padding:21px}.ending .flight{margin-bottom:10px} }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal-field i{top:var(--still)}}
+
+.petal-field i,.petal-field i.spark{border-radius:0;background:var(--petal-art) center/contain no-repeat;box-shadow:none;scale:2}
+main{background:#29394b}
+.painting{width:100%;height:100%;background:linear-gradient(90deg,transparent,#27354a88),url(winter.jpg) center 60%/cover;mask-image:none}
+.flight{animation-duration:2.1s}
+.paper{opacity:0;animation:none}
+.paper.ready{opacity:1;animation:rise .5s both}
+#next{font:normal 36px/1.3 "Snell Roundhand","Apple Chancery","Brush Script MT",cursive;color:#523f39;padding:6px 30px}
+.ending .paper{background:none;border:0;box-shadow:none;padding:0}
+#gift{padding:0;width:min(270px,67vw,40svh);filter:drop-shadow(0 0 15px #ffdf9e60)}
+#gift img{width:100%;display:block}
+#message{white-space:pre;font-size:clamp(17px,5vw,24px);background:#fff1dadd;border-radius:5px;padding:16px 4px;animation:bloom .45s both}
+.ending .flight{position:relative;z-index:1;pointer-events:none;margin-bottom:-8px}
+.reduced *{animation:none!important;transition:none!important}
+.reduced .petal-field i{top:var(--still)}
+@media(max-width:700px){.story{padding-top:clamp(36px,26svh,220px)}main{min-height:100dvh}.story:focus-within{scroll-margin:12px}}
+html,body{width:100%;min-width:100%;min-height:100%;height:100%;overflow-x:hidden}
+body{background:#29394b}
+main{position:relative;width:100%;min-width:100%;min-height:100dvh;height:100%;display:grid;align-items:center;overflow:hidden;background:transparent}
+main>.painting{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:linear-gradient(180deg,#172b3a20,#172b3a55),url(winter.jpg) center center/cover no-repeat;mask-image:none}
+main>.petal-field{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+main>.story{position:relative;z-index:2;width:min(400px,40vw);margin:55px 0 60px 56%;max-width:calc(100vw - 32px)}
+@media(max-width:700px){
+  main{display:block;min-height:100dvh;height:100dvh;padding:0 16px max(20px,env(safe-area-inset-bottom))}
+  main>.story{width:min(100%,380px);margin:0 auto;padding-top:clamp(36px,26svh,220px)}
+}
+@media(prefers-reduced-motion:reduce){main>.painting{background-image:linear-gradient(180deg,#172b3a20,#172b3a55),url(winter.jpg)}}

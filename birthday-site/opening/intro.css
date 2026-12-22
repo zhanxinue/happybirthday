@@ -1,0 +1,99 @@
+[hidden]{display:none!important}
+body{padding:0;background:#dfd5c5}
+#scene{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:#d9cebb}
+.camera,.backdrop,.mist{position:absolute;inset:0}
+.backdrop{inset:-4%;background:linear-gradient(0deg,#6c614b6e,transparent 48%,#ffedd291),url(fountain.jpg) center 45%/cover;filter:blur(8px) saturate(.7)}
+.mist{background:radial-gradient(ellipse at 50% 42%,#fff1d889,transparent 64%),linear-gradient(90deg,#dfe4ca55,transparent 42%,#ffe8dc44)}
+.plate{position:absolute;width:min(97vw,90svh,820px);aspect-ratio:8/7;left:50%;top:47%;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 16px #55453930)}
+.fountain,.bird-art,.mail svg{width:100%;display:block}
+#water,#floating-flowers{animation:shimmer 5s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+#floating-flowers{animation-duration:8s}
+@keyframes shimmer{to{transform:translate(2px,1px) scaleX(.997);opacity:.8}}
+#streams{stroke-width:2;stroke-dasharray:4 1 8 2;animation:flow 2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-30}}
+.courier{position:absolute;top:34.6%;left:36.9%;width:28.75%;opacity:0}
+body:not([data-state=intro-spin]) .courier{opacity:1}
+.body-bob{position:relative}.wing,.tail,.feet,.mail,.body-bob,#impact ellipse{transform-box:fill-box}
+.wing{transform-origin:20% 94%;animation:wing var(--wing) ease-in-out infinite}
+.far{animation-delay:-.13s;transform-origin:60% 96%}
+@keyframes wing{50%{transform:rotate(-8deg) scaleY(.55)}}
+[data-state=dove-flying] .body-bob{animation:bob 1.12s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px) rotate(1.5deg)}}
+.tail,.feet{transform-origin:24% 5%;animation:sway 1.18s ease-in-out infinite alternate}.feet{animation-delay:-.3s}
+@keyframes sway{to{transform:rotate(5deg)}}
+.mail{position:absolute;top:49%;left:-19%;width:54%;transform-origin:50% 1%;animation:sway 1.37s ease-in-out infinite alternate}
+#envelope{position:absolute;inset:26% 0 0;background:transparent;border:0;min-width:44px;min-height:44px}
+#envelope:focus-visible{outline:2px solid #874f49;outline-offset:2px}
+[data-state=letter-ready] .wing,[data-state=dove-landed] .wing,[data-state=burning] .wing{animation:preen 3.8s ease-in-out infinite alternate}
+@keyframes preen{to{transform:rotate(3deg) scaleY(.96)}}
+#impact{opacity:0}[data-state=dove-landed] #impact{opacity:1}
+#impact ellipse{transform-origin:center;animation:ring 1.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.3)}to{transform:scale(2.2);opacity:0}}
+#scene h1{position:absolute;top:76%;width:100%;margin:0;text-align:center;font:normal clamp(39px,6vw,80px)/1.3 "Snell Roundhand","Apple Chancery","Brush Script MT",cursive;color:#fff3dc;text-shadow:0 2px 8px #544333,0 1px 2px #65513d;opacity:0;pointer-events:none}
+#reading{padding:24px 12px}#reading:focus{outline:0}.continue{display:table;margin:24px auto;color:#594d42;padding:10px 24px;background:#faf3e6;border:1px solid #b9aa92;text-decoration:none}
+#burn{position:fixed;inset:0;width:100%;height:100%;z-index:8}
+[data-state=burning]{overflow:hidden}
+@media(max-width:580px){.plate{width:min(104vw,86svh);top:44%}#scene h1{top:70%}#reading{padding:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+.cover-shot{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#d6ceba;isolation:isolate}
+.cover-shot::before{content:"";position:absolute;inset:-5%;background:url(fountain.jpg) center/cover;filter:blur(20px);opacity:.76;z-index:-1}
+
+/* Responsive photograph and water mask share one square coordinate space. */
+.cover-print{position:absolute;width:min(100vw,max(100svh,75vw));aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cover-print img,.live-water{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover-shot::before{filter:blur(9px);opacity:1}
+.plate{transform-origin:50% 49%}
+.jet-flow{stroke:#fffdf5;stroke-width:2.2;stroke-dasharray:1 5 2 8;animation:falling-water 1.55s linear infinite}
+@keyframes falling-water{to{stroke-dashoffset:-100}}
+@media(max-aspect-ratio:1/1){.cover-print{width:min(135vw,100svh);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}}
+@media(max-width:580px){.plate{width:min(98vw,86svh);top:44%}.courier{width:32%;left:35%;top:32%}}
+@media(prefers-reduced-motion:reduce){.live-water{display:none}}
+/* The courier flies in screen space while the fountain resolves beneath it. */
+.bird-stage{z-index:3;pointer-events:none}
+.cover-shot{z-index:2}
+#scene h1{z-index:4}
+#envelope:enabled{pointer-events:auto}
+[data-state=dove-flying] .mail{animation-delay:.18s}
+.courier{top:calc(55.25% - 17.8%)} 
+.seal-ring{opacity:0;fill:none;stroke:#eac88a;stroke-width:1.3;pointer-events:none;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 1.2px #fbe0ab)}
+[data-state=letter-ready] .seal-ring{animation:seal-invitation 3.4s ease-out infinite}
+@keyframes seal-invitation{0%{opacity:.28;transform:scale(1)}15%{opacity:.88}76%,100%{opacity:0;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){[data-state=letter-ready] .seal-ring{animation:none;opacity:.8}}
+#letter-ritual,#opened-mail,#scroll-layer{position:fixed;inset:0;display:grid;place-items:center;background:#fcf9f4}
+#letter-ritual{z-index:7}
+#opened-mail{width:100%;height:100%;border:none;padding:0;color:inherit}
+#opened-mail img,#scroll-art{display:block;width:auto;height:auto;max-width:94vw;max-height:91vh;max-height:91dvh;grid-area:1/1}
+#ignite{grid-area:1/1;position:relative;width:54px;height:54px;border:none;background:transparent;display:grid;place-items:center;border-radius:50%}
+#ignite::before,#ignite::after{content:"";grid-area:1/1}
+#ignite::before{width:22px;height:24px;background:var(--petal-art) center/contain no-repeat}
+#ignite::after{width:34px;height:34px;border-radius:50%;border:1px solid #b48c41b0;box-shadow:0 0 8px #f0c77975;animation:petal-halo 2.6s ease-in-out infinite}
+@keyframes petal-halo{50%{transform:scale(1.15);opacity:.48}}
+@media(prefers-reduced-motion:reduce){#ignite::after{animation:none}}
+/* Floral backdrop around the ritual artwork. */
+#letter-ritual,#opened-mail,#scroll-layer{
+  background:#fffaf4 url(floral-background.jpg) center/cover repeat;
+}
+#opened-mail img,#scroll-art{mix-blend-mode:multiply}
+
+/* from.html reference treatment: a centered portrait letter scene with no viewport gaps. */
+#letter-ritual{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;background-color:#fffaf4}
+#opened-mail,#scroll-layer{width:100%;height:100%;min-width:100%;min-height:100%;overflow:hidden}
+#opened-mail img,#scroll-art{object-fit:contain;object-position:center center;max-width:min(94vw,760px);max-height:92dvh}
+#opened-mail::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#f4dfd044 100%)}
+#scroll-layer::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#f3dfd044 100%)}
+#ignite{z-index:2}
+/* The opening-paper scene uses the supplied paper artwork alone. */
+#letter-ritual,#opened-mail,#scroll-layer{
+  background:#eee9df url(from-paper.png) center center/cover no-repeat;
+}
+#opened-mail img,#scroll-art{
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center center;
+  mix-blend-mode:normal;
+}
+#letter-ritual::before{content:none}
+#opened-mail::after,#scroll-layer::before{background:linear-gradient(180deg,#f7f3eb18,#e9e2d733)}

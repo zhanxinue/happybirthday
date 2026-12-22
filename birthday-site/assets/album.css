@@ -1,0 +1,86 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#4e4635;background:#667961;font-family:"Songti SC",serif}
+main{min-height:100svh;display:grid;align-content:center;gap:30px;isolation:isolate;overflow:clip;padding:65px 12px 38px}
+.garden,.sun,.pollen{position:fixed;inset:0;z-index:-3;pointer-events:none;overflow:hidden}
+.garden canvas{position:absolute;inset:-2%;width:104%;height:104%}
+.hills{animation:drift 21s ease-in-out infinite alternate;--travel:2px}
+.stream{animation:ripple 5.8s ease-in-out infinite alternate;transform-origin:center 65%}
+.branches,.flowers,.leaves{animation:drift 8s ease-in-out infinite alternate;--travel:6px;transform-origin:center bottom}
+.leaves{--travel:8px;animation-duration:6.3s;transform-origin:center top}.flowers{--travel:11px;animation-duration:7.1s}
+.sun{z-index:-2;background:conic-gradient(from 117deg at 53% -12%,transparent 0deg,#ffe9a526 8deg,transparent 13deg,#ffedb52d 21deg,transparent 24deg,#ffe5aa38 32deg,transparent 37deg);animation:shaft 17s ease-in-out infinite alternate}
+.pollen{z-index:-1}.pollen i{position:absolute;width:3px;height:3px;background:#fff2bf;border-radius:50%;box-shadow:0 0 6px #ffeea4;animation:float 12s ease-in-out infinite alternate}
+.stage{position:relative;perspective:1000px}.layout{display:flex;align-items:center;justify-content:center;gap:26px;position:relative;z-index:1}
+.mount{position:relative;width:min(33vw,290px);perspective:850px}
+.frame,.edge{background:#f6efdc;padding:10px 10px 23px;border:0;box-shadow:2px 12px 27px #20312455}
+.frame{width:100%;position:relative;cursor:pointer;transform:rotate(-2deg);transition:transform .65s ease}
+.frame:before,.edge:before{content:'';position:absolute;bottom:100%;left:50%;width:1px;height:90vh;background:#71654c}
+.frame:after,.edge:after{content:'';position:absolute;width:10px;height:32px;background:linear-gradient(90deg,#b59968,#e0c69c,#a58559);top:-16px;left:49%;transform:rotate(5deg);box-shadow:1px 2px 3px #4b43394d}
+.picture,.edge span{display:block;aspect-ratio:107/147;background:linear-gradient(150deg,#e7decc,#c9ceba 70%,#d5cbbb);overflow:hidden}
+.picture img,.edge img{width:100%;height:100%;display:block;object-fit:contain}.caption:empty{display:none}.caption{display:block;padding-top:8px}
+.open .frame{transform:translateZ(18px) rotate(0) scale(1.035)}
+.note{background:#fff1ce;padding:21px;width:min(32vw,280px);box-shadow:2px 10px 22px #24331d38;transform:rotate(1.4deg);animation:appear .5s both}
+textarea{width:100%;min-height:95px;border:0;background:transparent;resize:vertical;font:18px/1.75 "Songti SC",serif;color:inherit;white-space:pre-wrap}
+.edge{position:absolute;top:19%;width:min(13vw,140px);opacity:.49;filter:brightness(.73) blur(1px);transform:rotate(-7deg)}.left{left:3%}.right{right:3%;transform:rotate(6deg)}
+.bird{position:absolute;top:-42px;right:-52px;width:100px;z-index:3;pointer-events:none}.bird svg{width:100%;display:block}.hover{animation:drift 3s ease-in-out infinite alternate;--travel:3px}
+.wing{transform-box:fill-box;transform-origin:20% 90%;animation:flap .54s ease-in-out infinite alternate}.far{animation-delay:-.16s}.tips{transform-box:fill-box;transform-origin:left bottom;animation:flap .54s .12s ease-in-out infinite alternate}
+nav,details{background:#f7f1dfed;border-radius:4px;box-shadow:0 3px 16px #25332122}nav{justify-self:center;display:flex;gap:14px;align-items:center;padding:2px 12px;z-index:2}button,summary{cursor:pointer}nav button,details button{background:none;border:0;color:inherit;font:inherit;min-height:44px}output{font:12px Georgia;letter-spacing:.1em}details{position:absolute;right:15px;top:15px;z-index:5;padding:8px 12px;font:14px sans-serif}summary{text-align:right;list-style:none}details label{display:block;padding:8px}
+@keyframes shaft{to{transform:translateX(5px) skewX(2deg);opacity:.66}}
+@keyframes float{to{transform:translate(18px,-35px);opacity:.22}}
+@keyframes drift{to{transform:translate(var(--travel),-2px) rotate(.3deg)}}
+@keyframes ripple{to{transform:scale(1.008,1.009) translateX(2px);filter:brightness(1.045)}}
+@keyframes flap{to{transform:rotate(-6deg) scaleY(.57)}}
+@keyframes appear{from{opacity:0;translate:0 8px}}
+@media(max-width:680px){main{padding-top:78px;gap:18px}.layout{flex-direction:column;gap:14px}.mount{width:min(52vw,215px)}.note{width:min(73vw,305px);padding:14px 19px}textarea{font-size:16px;min-height:74px}.edge{width:14vw;top:24%;padding:4px 4px 11px}.bird{width:76px;right:-35px;top:-37px}}
+.paused *, .paused *::before,.paused *::after{animation-play-state:paused!important}
+.reduced *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.garden,.garden::before,.garden::after{background:url(arbor.jpg) center 54%/cover no-repeat}
+.garden{inset:-1%;filter:saturate(1.08);animation:arbor-distance 18s ease-in-out infinite alternate}
+.garden::before,.garden::after{content:"";position:absolute;inset:0}
+.garden::before{mask-image:linear-gradient(black,transparent 52%);animation:arbor-vines 9s ease-in-out infinite alternate}
+.garden::after{mask-image:radial-gradient(ellipse 34% 70% at 0% 60%,black,transparent),radial-gradient(ellipse 34% 70% at 100% 65%,black,transparent);animation:arbor-flowers 7s ease-in-out infinite alternate}
+@keyframes arbor-distance{to{transform:scale(1.004);filter:saturate(1.1) brightness(1.025)}}
+@keyframes arbor-vines{to{transform:translateX(2px) rotate(.12deg)}}
+@keyframes arbor-flowers{to{transform:translateX(-4px) rotate(-.22deg)}}
+.pollen .drifting-petal{width:13px;height:17px;box-shadow:none;border-radius:0;background:var(--petal-art) center/contain no-repeat;animation:petal-drift 18s linear infinite}
+@keyframes petal-drift{0%{translate:0 -60vh;rotate:-15deg;opacity:0}25%{opacity:.7}65%{translate:26px 10vh;rotate:42deg}100%{translate:8px 65vh;rotate:76deg;opacity:0}}
+.note{background:repeating-linear-gradient(12deg,#ae908208 0 1px,transparent 1px 4px),linear-gradient(115deg,#fff9ee,#f4e4db);animation-delay:.2s}
+.keyboard-step:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+.keyboard-step:focus-visible{justify-self:center;padding:10px}
+
+/* A single memory with two prints, read diagonally from upper right to lower left. */
+.mount.paired{width:min(48vw,470px,72svh)}
+.paired .frame{background:transparent;box-shadow:none;padding:0}
+.paired .frame::before,.paired .frame::after{display:none}
+.paired .picture{position:relative;aspect-ratio:1.04;background:none;overflow:visible}
+.paired .picture img{position:absolute;width:49%;height:auto;padding:5px 5px 12px;background:#fff9ed;box-shadow:1px 6px 14px #38372a40}
+.paired .picture img:first-child{right:0;top:0;transform:rotate(3deg)}
+.paired .picture img:last-child{left:0;bottom:0;transform:rotate(-3deg)}
+@media(max-width:680px){.mount.paired{width:min(78vw,350px)}}
+
+/* Give the shared note beside the two travel photos a wider writing area. */
+.mount.paired + .note {
+  box-sizing: border-box;
+  width: min(39vw, 370px);
+  padding: 22px 26px;
+}
+.mount.paired + .note textarea {
+  display: block;
+  box-sizing: border-box;
+  field-sizing: content;
+  min-height: 5.25em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .mount.paired + .note {
+    width: min(86vw, 370px);
+    padding: 16px 20px;
+  }
+}
+.winter-arrival{position:fixed;inset:0;z-index:20;opacity:0;background:linear-gradient(90deg,transparent,#27354a88),url(../winter/winter.jpg) center 60%/cover}
+.past-arrival{position:fixed;inset:0;z-index:20;background:#e9e1d0;opacity:0}
+.skip-memory{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));min-width:44px;min-height:44px;width:auto;padding:8px 10px;border:1px solid #fff1d99c;border-radius:7px;background:#3d4e3b75;color:#fff5df;font:italic 16px/1.1 "Snell Roundhand","Apple Chancery","Brush Script MT",cursive;letter-spacing:.03em;text-shadow:0 1px 4px #2d3426;backdrop-filter:blur(3px);cursor:pointer}
+.skip-memory:active{background:#79664a99}

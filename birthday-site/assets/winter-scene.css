@@ -1,0 +1,10 @@
+/* The garden exit and the winter entrance share a single lantern composition. */
+.winter-arrival, main .painting {
+  background: url(../winter/winter.jpg) left center / auto 100% no-repeat,
+              radial-gradient(ellipse at 39% 79%, #ae8f67 0%, #58616b 32%, #29394b 75%);
+}
+@media (max-width:700px) {
+  .winter-arrival, main .painting {
+    background: linear-gradient(0deg,#26344766,transparent 55%), url(../winter/winter.jpg) 72% center/cover;
+  }
+}

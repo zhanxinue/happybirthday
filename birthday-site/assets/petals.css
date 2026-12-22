@@ -1,0 +1,7 @@
+.petal-follow,.petal-mark{position:fixed;pointer-events:none;z-index:2147483646;background:var(--petal-art) center/contain no-repeat;filter:drop-shadow(0 1px 1px #8b6d7533)}
+.petal-follow{opacity:0;transition:opacity .45s;transform:translate(-45%,-45%);animation:petal-tilt 3s ease-in-out infinite alternate}
+@keyframes petal-tilt{to{transform:translate(-37%,-46%) rotate(15deg)}}
+@media(hover:hover) and (pointer:fine){html,body,body *{cursor:none!important}body textarea,body input,body [contenteditable=true]{cursor:text!important}}
+@media(prefers-reduced-motion:reduce){.petal-follow{animation:none}}
+body.season-page{background:#ece9d9 url(arbor.jpg) center/cover fixed}
+body.season-page main:not(.stage){background:radial-gradient(ellipse,#fff8efba,#f0edd78c)}
